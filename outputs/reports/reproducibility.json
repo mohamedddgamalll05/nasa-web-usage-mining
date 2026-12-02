@@ -1,0 +1,60 @@
+{
+  "paper_setup": {
+    "dataset": "Survey uses multiple sources; exemplar server logs",
+    "preprocessing": "30-min session timeout; user ID via IP/cookies/heuristics",
+    "features": "Page views, clickstreams, episodes",
+    "algorithms": "Association, classification, clustering (survey)",
+    "evaluation": "Qualitative taxonomy + WebSIFT prototype"
+  },
+  "my_setup": {
+    "dataset": "NASA Jul+Aug 1995 HTTP logs (full combined)",
+    "preprocessing": "Combined log parser, bot filter, 30-min sessions",
+    "features": "Basic + advanced behavioral engineered features",
+    "algorithms": "Apriori, FP-Growth, KMeans, DBSCAN, Hierarchical, Markov, hybrid rec",
+    "evaluation": "Silhouette, Davies-Bouldin, support/confidence/lift, ablation"
+  },
+  "reproducible": [
+    "Session timeout methodology",
+    "Three-phase mining pipeline (preprocess \u2192 discover \u2192 analyze)",
+    "Association rule framework",
+    "Clickstream / path analysis concept"
+  ],
+  "not_fully_reproducible": [
+    "Exact WebSIFT system internals",
+    "Client-side cache correction",
+    "Cookie-based user stitching (not in NASA logs)",
+    "Numeric benchmarks (paper is survey, not single dataset)"
+  ],
+  "why_differences": "NASA logs lack session cookies; we use host proxy. Paper aggregates many commercial systems; we deliver quantitative metrics on one benchmark.",
+  "future_research": [
+    "Deep learning clickstream models (RNN/Transformer)",
+    "Graph neural networks on site topology",
+    "Reinforcement learning for recommendations",
+    "Real-time Kafka/Flink pipelines",
+    "Cloud-native deployment (K8s, feature store)"
+  ],
+  "ethics_privacy": {
+    "concerns": [
+      "IP/host identification",
+      "No explicit consent in 1995 logs",
+      "Re-identification risk"
+    ],
+    "mitigations": [
+      "Hash/anonymize hosts in production",
+      "Aggregate reporting only in dashboards",
+      "Retention limits and GDPR lawful basis review",
+      "Cookie consent for modern tracking",
+      "Responsible AI: bias checks on segments"
+    ]
+  },
+  "deployment_architecture": {
+    "layers": [
+      "User \u2192 Streamlit Dashboard",
+      "\u2192 Upload / API Gateway",
+      "\u2192 Preprocessing Layer (parse, sessionize, clean)",
+      "\u2192 Analytics Engine (cluster, rules, Markov)",
+      "\u2192 Recommendation Engine",
+      "\u2192 Results Store (parquet, charts, reports)"
+    ]
+  }
+}

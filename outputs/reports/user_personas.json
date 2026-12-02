@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Bounce Visitors",
+    "characteristics": "Single-page or single-request sessions",
+    "behavior": "Land and leave without exploration",
+    "business_value": "Identify weak landing pages and ad targeting mismatch",
+    "actions": "Improve entry content, reduce load time, A/B test headlines",
+    "sessions": 16,
+    "share": 0.0181,
+    "avg_requests": 1.0,
+    "avg_duration_sec": 0.0,
+    "avg_depth": 1.0
+  },
+  {
+    "name": "Casual Visitors",
+    "characteristics": "Short, shallow visits",
+    "behavior": "Quick scans of home or one topic",
+    "business_value": "Top-of-funnel awareness; retargeting pool",
+    "actions": "Surface popular links, newsletter signup, related missions",
+    "sessions": 81,
+    "share": 0.0918,
+    "avg_requests": 2.46,
+    "avg_duration_sec": 32.06,
+    "avg_depth": 2.4
+  },
+  {
+    "name": "Explorers",
+    "characteristics": "Multi-section browsing",
+    "behavior": "Cross-topic navigation (shuttle + history + facts)",
+    "business_value": "High interest; cross-sell educational bundles",
+    "actions": "Recommend curated trails, mission timelines, multimedia",
+    "sessions": 390,
+    "share": 0.4422,
+    "avg_requests": 16.94,
+    "avg_duration_sec": 738.75,
+    "avg_depth": 15.41
+  },
+  {
+    "name": "Power Users",
+    "characteristics": "Deep sessions, many requests",
+    "behavior": "Sustained research-style usage",
+    "business_value": "Core audience for premium content and partnerships",
+    "actions": "Offer download packs, API feeds, advanced search",
+    "sessions": 90,
+    "share": 0.102,
+    "avg_requests": 12.38,
+    "avg_duration_sec": 1150.58,
+    "avg_depth": 9.51
+  },
+  {
+    "name": "Returning Users",
+    "characteristics": "Multiple sessions from same host",
+    "behavior": "Repeat access over July\u2013August window",
+    "business_value": "Loyalty metric; lower acquisition cost",
+    "actions": "Personalize homepage, show 'continue where you left off'",
+    "sessions": 32,
+    "share": 0.0363,
+    "avg_requests": 6.5,
+    "avg_duration_sec": 165.53,
+    "avg_depth": 6.03
+  },
+  {
+    "name": "High-Engagement Users",
+    "characteristics": "Diverse categories with successful responses",
+    "behavior": "Efficient, successful multi-area browsing",
+    "business_value": "Template for ideal user journeys",
+    "actions": "Clone navigation patterns in site redesign",
+    "sessions": 70,
+    "share": 0.0794,
+    "avg_requests": 3.8,
+    "avg_duration_sec": 75.36,
+    "avg_depth": 3.7
+  }
+]

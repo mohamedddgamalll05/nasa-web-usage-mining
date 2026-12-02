@@ -1,0 +1,15 @@
+{
+  "states": [
+    "shuttle",
+    "media",
+    "history",
+    "other",
+    "home",
+    "facts"
+  ],
+  "matrix_shape": [
+    6,
+    6
+  ],
+  "engine": "SmartRecommendationEngine"
+}

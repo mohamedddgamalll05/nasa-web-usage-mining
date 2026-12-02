@@ -1,0 +1,8 @@
+# BISO conda env pins (TensorFlow in BISO needs numpy<2)
+-r requirements.txt
+numpy==1.26.4
+scipy==1.11.4
+pandas>=2.0,<3
+mlxtend==0.23.4
+shap==0.46.0
+opencv-python==4.9.0.80

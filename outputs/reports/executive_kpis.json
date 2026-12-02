@@ -1,0 +1,57 @@
+{
+  "total_users": 20121,
+  "total_sessions": 882,
+  "total_requests": 299504,
+  "avg_session_duration_sec": 484.84,
+  "bounce_rate": 0.0181,
+  "peak_traffic_hour": 12,
+  "top_pages": [
+    {
+      "url": "/images/NASA-logosmall.gif",
+      "requests": 531
+    },
+    {
+      "url": "/images/KSC-logosmall.gif",
+      "requests": 499
+    },
+    {
+      "url": "/images/MOSAIC-logosmall.gif",
+      "requests": 273
+    },
+    {
+      "url": "/images/WORLD-logosmall.gif",
+      "requests": 273
+    },
+    {
+      "url": "/images/USA-logosmall.gif",
+      "requests": 271
+    }
+  ],
+  "most_common_paths": [
+    {
+      "pattern": "shuttle -> shuttle",
+      "count": 2220,
+      "length": 2
+    },
+    {
+      "pattern": "media -> media",
+      "count": 2003,
+      "length": 2
+    },
+    {
+      "pattern": "shuttle -> shuttle -> shuttle",
+      "count": 1284,
+      "length": 3
+    },
+    {
+      "pattern": "media -> media -> media",
+      "count": 1221,
+      "length": 3
+    },
+    {
+      "pattern": "shuttle -> shuttle -> shuttle -> shuttle",
+      "count": 891,
+      "length": 4
+    }
+  ]
+}

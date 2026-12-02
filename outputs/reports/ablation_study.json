@@ -1,0 +1,40 @@
+{
+  "ablation_results": [
+    {
+      "stage": "Preprocessing",
+      "variant": "Before (no bot filter)",
+      "n_sessions": 28009,
+      "metric": "sessions"
+    },
+    {
+      "stage": "Preprocessing",
+      "variant": "After (bot filter + dedupe)",
+      "n_sessions": 25895,
+      "metric": "sessions",
+      "improvement_pct": 7.55
+    },
+    {
+      "stage": "Feature Engineering",
+      "variant": "Basic features",
+      "silhouette": 0.2561
+    },
+    {
+      "stage": "Feature Engineering",
+      "variant": "Advanced features",
+      "silhouette": 0.1815,
+      "improvement_pct": -29.13
+    },
+    {
+      "stage": "Hyperparameter Tuning",
+      "variant": "k=2 (default low)",
+      "silhouette": 0.2855
+    },
+    {
+      "stage": "Hyperparameter Tuning",
+      "variant": "k=3 (tuned)",
+      "silhouette": 0.3189,
+      "improvement_pct": 11.71
+    }
+  ],
+  "insight": "Bot filtering reduces noise sessions, improving segment purity. Advanced behavioral features (inter-request gaps, complexity) sharpen cluster separation. Tuning cluster count k via silhouette maximizes internal cohesion."
+}

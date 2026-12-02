@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ZERO-WHITE OVERRIDES — Force deep space on every Streamlit surface
+   NASA logo palette: blue sphere · red vector · starfield on black void
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Global void */
+html, body, [data-testid="stApp"],
+[data-testid="stAppViewContainer"],
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div,
+section[data-testid="stSidebar"] > div,
+.main, .main > div,
+[data-testid="stMainBlockContainer"],
+.block-container,
+[data-testid="stVerticalBlock"],
+[data-testid="stHorizontalBlock"] {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Header / toolbar — dark glass, never white */
+[data-testid="stHeader"] {
+    background: rgba(0, 0, 0, 0.85) !important;
+    border-bottom: 1px solid rgba(11, 61, 145, 0.3) !important;
+}
+
+[data-testid="stToolbar"] button,
+[data-testid="stToolbar"] svg {
+    color: #60A5FA !important;
+    fill: #60A5FA !important;
+}
+
+/* Metrics */
+[data-testid="stMetric"] {
+    background: rgba(13, 21, 40, 0.9) !important;
+    border: 1px solid rgba(11, 61, 145, 0.3) !important;
+    border-radius: 10px !important;
+    padding: 0.75rem 1rem !important;
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.08) !important;
+}
+
+[data-testid="stMetricLabel"] { color: #94A3B8 !important; }
+[data-testid="stMetricValue"] { color: #60A5FA !important; }
+
+/* Inputs — dark panels */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+.stDateInput input,
+div[data-baseweb="input"] > div,
+div[data-baseweb="textarea"] textarea,
+div[data-baseweb="select"] > div,
+.stSelectbox > div > div,
+.stMultiSelect > div > div {
+    background-color: #0A1020 !important;
+    color: #E2E8F0 !important;
+    border-color: rgba(11, 61, 145, 0.4) !important;
+}
+
+/* Dropdown popover */
+div[data-baseweb="popover"],
+ul[role="listbox"],
+li[role="option"] {
+    background-color: #0D1528 !important;
+    color: #CBD5E1 !important;
+}
+
+li[role="option"]:hover {
+    background-color: rgba(11, 61, 145, 0.35) !important;
+}
+
+/* Slider */
+.stSlider [data-baseweb="slider"] div {
+    background: rgba(11, 61, 145, 0.3) !important;
+}
+
+.stSlider [role="slider"] {
+    background: #FC3D21 !important;
+    box-shadow: 0 0 12px rgba(252, 61, 33, 0.5) !important;
+}
+
+/* DataFrames / tables */
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+.stDataFrame,
+div[data-testid="stDataFrame"] > div,
+.glide-data-grid,
+.dvn-scroller {
+    background-color: #0A1020 !important;
+    color: #CBD5E1 !important;
+}
+
+/* Alerts — tinted glass, not white */
+.stAlert,
+[data-testid="stNotification"],
+div[data-baseweb="notification"] {
+    background-color: rgba(10, 16, 32, 0.95) !important;
+    border: 1px solid rgba(11, 61, 145, 0.35) !important;
+    color: #CBD5E1 !important;
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="info"],
+.stAlert > div[kind="info"] {
+    background: rgba(11, 61, 145, 0.2) !important;
+    border-left: 3px solid #2563EB !important;
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="success"] {
+    background: rgba(11, 61, 145, 0.15) !important;
+    border-left: 3px solid #60A5FA !important;
+}
+
+div[data-testid="stAlert"][data-baseweb="notification"][kind="warning"] {
+    background: rgba(252, 61, 33, 0.12) !important;
+    border-left: 3px solid #FC3D21 !important;
+}
+
+/* Expanders */
+.streamlit-expanderHeader,
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] > div {
+    background-color: rgba(13, 21, 40, 0.85) !important;
+    color: #E2E8F0 !important;
+    border: 1px solid rgba(11, 61, 145, 0.25) !important;
+    border-radius: 8px !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(11, 61, 145, 0.3) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background-color: transparent !important;
+    color: #94A3B8 !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: rgba(11, 61, 145, 0.25) !important;
+    color: #60A5FA !important;
+    border-bottom: 2px solid #FC3D21 !important;
+}
+
+/* JSON / code blocks */
+.stJson, .stCode, pre, code {
+    background-color: #050A14 !important;
+    color: #93C5FD !important;
+    border: 1px solid rgba(11, 61, 145, 0.25) !important;
+}
+
+/* Download / default buttons */
+.stButton > button {
+    background: rgba(11, 61, 145, 0.25) !important;
+    color: #E2E8F0 !important;
+    border: 1px solid rgba(37, 99, 235, 0.4) !important;
+}
+
+/* File uploader */
+[data-testid="stFileUploader"] section {
+    background: rgba(10, 16, 32, 0.9) !important;
+    border: 1px dashed rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Spinner */
+.stSpinner > div {
+    border-top-color: #2563EB !important;
+}
+
+/* Plotly container */
+[data-testid="stPlotlyChart"],
+.js-plotly-plot .plotly .main-svg {
+    background: transparent !important;
+}
+
+/* Embedded iframes from saved HTML charts */
+iframe {
+    background: #020408 !important;
+    border: none !important;
+}
+
+/* Caption / markdown links */
+[data-testid="stCaptionContainer"],
+.stMarkdown a {
+    color: #60A5FA !important;
+}
+
+.stMarkdown p, .stMarkdown li, .stMarkdown span {
+    color: #CBD5E1 !important;
+}
+
+/* Divider */
+hr {
+    border-color: rgba(11, 61, 145, 0.25) !important;
+}
+
+/* Checkbox / radio in main area */
+.stCheckbox label span, .stRadio label span {
+    color: #CBD5E1 !important;
+}

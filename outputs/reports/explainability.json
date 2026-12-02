@@ -1,0 +1,60 @@
+{
+  "clusters": [
+    {
+      "cluster": 0,
+      "persona": "Deep explorers",
+      "why": "Cluster 0 forms around avg 26.8 requests, 1337s duration, bounce rate 0.00.",
+      "business_action": "Promote cross-linked mission hubs and related media."
+    },
+    {
+      "cluster": 1,
+      "persona": "Bounce / single-hit visitors",
+      "why": "Cluster 1 forms around avg 1.0 requests, 0s duration, bounce rate 1.00.",
+      "business_action": "Revise landing pages; reduce asset weight on entry URLs."
+    },
+    {
+      "cluster": 2,
+      "persona": "Standard navigators",
+      "why": "Cluster 2 forms around avg 7.3 requests, 276s duration, bounce rate 0.00.",
+      "business_action": "Maintain current IA; monitor with weekly funnel reports."
+    },
+    {
+      "global_driver": "n_unique_categories",
+      "why": "SHAP identifies 'n_unique_categories' as the strongest separator across segments.",
+      "business_action": "Weight this metric in campaign scoring models."
+    }
+  ],
+  "rules": [
+    {
+      "rule": "facts,shuttle \u2192 home,media,other",
+      "lift": 3.681,
+      "why_important": "Lift 3.68 shows co-access stronger than independence.",
+      "business_action": "When users view facts,shuttle, surface home,media,other prominently."
+    },
+    {
+      "rule": "facts,shuttle \u2192 home,other",
+      "lift": 3.526,
+      "why_important": "Lift 3.53 shows co-access stronger than independence.",
+      "business_action": "When users view facts,shuttle, surface home,other prominently."
+    },
+    {
+      "rule": "facts,media,shuttle \u2192 home,other",
+      "lift": 3.526,
+      "why_important": "Lift 3.53 shows co-access stronger than independence.",
+      "business_action": "When users view facts,media,shuttle, surface home,other prominently."
+    },
+    {
+      "rule": "facts,shuttle \u2192 history,media,other",
+      "lift": 3.196,
+      "why_important": "Lift 3.20 shows co-access stronger than independence.",
+      "business_action": "When users view facts,shuttle, surface history,media,other prominently."
+    },
+    {
+      "rule": "facts,media \u2192 home,other",
+      "lift": 2.848,
+      "why_important": "Lift 2.85 shows co-access stronger than independence.",
+      "business_action": "When users view facts,media, surface home,other prominently."
+    }
+  ],
+  "markov_note": "Markov transitions capture sequential order; association rules capture co-occurrence in a session. Combining both improves next-page ranking."
+}

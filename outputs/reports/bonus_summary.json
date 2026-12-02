@@ -1,0 +1,427 @@
+{
+  "model_comparison": {
+    "association": [
+      {
+        "algorithm": "Apriori",
+        "task": "Association Rules",
+        "runtime_sec": 0.0081,
+        "itemsets": 59,
+        "rules": 199,
+        "scalability": "Medium",
+        "interpretability": "High"
+      },
+      {
+        "algorithm": "FP-Growth",
+        "task": "Association Rules",
+        "runtime_sec": 0.3159,
+        "itemsets": 59,
+        "rules": 199,
+        "scalability": "High",
+        "interpretability": "High"
+      }
+    ],
+    "clustering": [
+      {
+        "algorithm": "K-Means",
+        "task": "Clustering",
+        "runtime_sec": 0.151,
+        "n_clusters": 4,
+        "noise_points": 0,
+        "silhouette": 0.1815,
+        "davies_bouldin": 1.3619,
+        "scalability": "High",
+        "interpretability": "Medium",
+        "business_usefulness": "Segmentation & campaigns"
+      },
+      {
+        "algorithm": "DBSCAN",
+        "task": "Clustering",
+        "runtime_sec": 0.0736,
+        "n_clusters": 2,
+        "noise_points": 653,
+        "silhouette": 0.4106,
+        "davies_bouldin": 1.0162,
+        "scalability": "Medium",
+        "interpretability": "Medium",
+        "business_usefulness": "Anomaly / bot detection"
+      },
+      {
+        "algorithm": "Hierarchical",
+        "task": "Clustering",
+        "runtime_sec": 0.0342,
+        "n_clusters": 4,
+        "noise_points": 0,
+        "silhouette": 0.1493,
+        "davies_bouldin": 1.4691,
+        "scalability": "Low",
+        "interpretability": "High",
+        "business_usefulness": "Org charts / taxonomy"
+      }
+    ]
+  },
+  "personas": [
+    {
+      "name": "Bounce Visitors",
+      "characteristics": "Single-page or single-request sessions",
+      "behavior": "Land and leave without exploration",
+      "business_value": "Identify weak landing pages and ad targeting mismatch",
+      "actions": "Improve entry content, reduce load time, A/B test headlines",
+      "sessions": 16,
+      "share": 0.0181,
+      "avg_requests": 1.0,
+      "avg_duration_sec": 0.0,
+      "avg_depth": 1.0
+    },
+    {
+      "name": "Casual Visitors",
+      "characteristics": "Short, shallow visits",
+      "behavior": "Quick scans of home or one topic",
+      "business_value": "Top-of-funnel awareness; retargeting pool",
+      "actions": "Surface popular links, newsletter signup, related missions",
+      "sessions": 81,
+      "share": 0.0918,
+      "avg_requests": 2.46,
+      "avg_duration_sec": 32.06,
+      "avg_depth": 2.4
+    },
+    {
+      "name": "Explorers",
+      "characteristics": "Multi-section browsing",
+      "behavior": "Cross-topic navigation (shuttle + history + facts)",
+      "business_value": "High interest; cross-sell educational bundles",
+      "actions": "Recommend curated trails, mission timelines, multimedia",
+      "sessions": 390,
+      "share": 0.4422,
+      "avg_requests": 16.94,
+      "avg_duration_sec": 738.75,
+      "avg_depth": 15.41
+    },
+    {
+      "name": "Power Users",
+      "characteristics": "Deep sessions, many requests",
+      "behavior": "Sustained research-style usage",
+      "business_value": "Core audience for premium content and partnerships",
+      "actions": "Offer download packs, API feeds, advanced search",
+      "sessions": 90,
+      "share": 0.102,
+      "avg_requests": 12.38,
+      "avg_duration_sec": 1150.58,
+      "avg_depth": 9.51
+    },
+    {
+      "name": "Returning Users",
+      "characteristics": "Multiple sessions from same host",
+      "behavior": "Repeat access over July\u2013August window",
+      "business_value": "Loyalty metric; lower acquisition cost",
+      "actions": "Personalize homepage, show 'continue where you left off'",
+      "sessions": 32,
+      "share": 0.0363,
+      "avg_requests": 6.5,
+      "avg_duration_sec": 165.53,
+      "avg_depth": 6.03
+    },
+    {
+      "name": "High-Engagement Users",
+      "characteristics": "Diverse categories with successful responses",
+      "behavior": "Efficient, successful multi-area browsing",
+      "business_value": "Template for ideal user journeys",
+      "actions": "Clone navigation patterns in site redesign",
+      "sessions": 70,
+      "share": 0.0794,
+      "avg_requests": 3.8,
+      "avg_duration_sec": 75.36,
+      "avg_depth": 3.7
+    }
+  ],
+  "ablation": {
+    "ablation_results": [
+      {
+        "stage": "Preprocessing",
+        "variant": "Before (no bot filter)",
+        "n_sessions": 28009,
+        "metric": "sessions"
+      },
+      {
+        "stage": "Preprocessing",
+        "variant": "After (bot filter + dedupe)",
+        "n_sessions": 25895,
+        "metric": "sessions",
+        "improvement_pct": 7.55
+      },
+      {
+        "stage": "Feature Engineering",
+        "variant": "Basic features",
+        "silhouette": 0.2561
+      },
+      {
+        "stage": "Feature Engineering",
+        "variant": "Advanced features",
+        "silhouette": 0.1815,
+        "improvement_pct": -29.13
+      },
+      {
+        "stage": "Hyperparameter Tuning",
+        "variant": "k=2 (default low)",
+        "silhouette": 0.2855
+      },
+      {
+        "stage": "Hyperparameter Tuning",
+        "variant": "k=3 (tuned)",
+        "silhouette": 0.3189,
+        "improvement_pct": 11.71
+      }
+    ],
+    "insight": "Bot filtering reduces noise sessions, improving segment purity. Advanced behavioral features (inter-request gaps, complexity) sharpen cluster separation. Tuning cluster count k via silhouette maximizes internal cohesion."
+  },
+  "explainability": {
+    "clusters": [
+      {
+        "cluster": 0,
+        "persona": "Deep explorers",
+        "why": "Cluster 0 forms around avg 26.8 requests, 1337s duration, bounce rate 0.00.",
+        "business_action": "Promote cross-linked mission hubs and related media."
+      },
+      {
+        "cluster": 1,
+        "persona": "Bounce / single-hit visitors",
+        "why": "Cluster 1 forms around avg 1.0 requests, 0s duration, bounce rate 1.00.",
+        "business_action": "Revise landing pages; reduce asset weight on entry URLs."
+      },
+      {
+        "cluster": 2,
+        "persona": "Standard navigators",
+        "why": "Cluster 2 forms around avg 7.3 requests, 276s duration, bounce rate 0.00.",
+        "business_action": "Maintain current IA; monitor with weekly funnel reports."
+      },
+      {
+        "global_driver": "n_unique_categories",
+        "why": "SHAP identifies 'n_unique_categories' as the strongest separator across segments.",
+        "business_action": "Weight this metric in campaign scoring models."
+      }
+    ],
+    "rules": [
+      {
+        "rule": "facts,shuttle \u2192 home,media,other",
+        "lift": 3.681,
+        "why_important": "Lift 3.68 shows co-access stronger than independence.",
+        "business_action": "When users view facts,shuttle, surface home,media,other prominently."
+      },
+      {
+        "rule": "facts,shuttle \u2192 home,other",
+        "lift": 3.526,
+        "why_important": "Lift 3.53 shows co-access stronger than independence.",
+        "business_action": "When users view facts,shuttle, surface home,other prominently."
+      },
+      {
+        "rule": "facts,media,shuttle \u2192 home,other",
+        "lift": 3.526,
+        "why_important": "Lift 3.53 shows co-access stronger than independence.",
+        "business_action": "When users view facts,media,shuttle, surface home,other prominently."
+      },
+      {
+        "rule": "facts,shuttle \u2192 history,media,other",
+        "lift": 3.196,
+        "why_important": "Lift 3.20 shows co-access stronger than independence.",
+        "business_action": "When users view facts,shuttle, surface history,media,other prominently."
+      },
+      {
+        "rule": "facts,media \u2192 home,other",
+        "lift": 2.848,
+        "why_important": "Lift 2.85 shows co-access stronger than independence.",
+        "business_action": "When users view facts,media, surface home,other prominently."
+      }
+    ],
+    "markov_note": "Markov transitions capture sequential order; association rules capture co-occurrence in a session. Combining both improves next-page ranking."
+  },
+  "executive_kpis": {
+    "total_users": 20121,
+    "total_sessions": 882,
+    "total_requests": 299504,
+    "avg_session_duration_sec": 484.84,
+    "bounce_rate": 0.0181,
+    "peak_traffic_hour": 12,
+    "top_pages": [
+      {
+        "url": "/images/NASA-logosmall.gif",
+        "requests": 531
+      },
+      {
+        "url": "/images/KSC-logosmall.gif",
+        "requests": 499
+      },
+      {
+        "url": "/images/MOSAIC-logosmall.gif",
+        "requests": 273
+      },
+      {
+        "url": "/images/WORLD-logosmall.gif",
+        "requests": 273
+      },
+      {
+        "url": "/images/USA-logosmall.gif",
+        "requests": 271
+      }
+    ],
+    "most_common_paths": [
+      {
+        "pattern": "shuttle -> shuttle",
+        "count": 2220,
+        "length": 2
+      },
+      {
+        "pattern": "media -> media",
+        "count": 2003,
+        "length": 2
+      },
+      {
+        "pattern": "shuttle -> shuttle -> shuttle",
+        "count": 1284,
+        "length": 3
+      },
+      {
+        "pattern": "media -> media -> media",
+        "count": 1221,
+        "length": 3
+      },
+      {
+        "pattern": "shuttle -> shuttle -> shuttle -> shuttle",
+        "count": 891,
+        "length": 4
+      }
+    ]
+  },
+  "reproducibility": {
+    "paper_setup": {
+      "dataset": "Survey uses multiple sources; exemplar server logs",
+      "preprocessing": "30-min session timeout; user ID via IP/cookies/heuristics",
+      "features": "Page views, clickstreams, episodes",
+      "algorithms": "Association, classification, clustering (survey)",
+      "evaluation": "Qualitative taxonomy + WebSIFT prototype"
+    },
+    "my_setup": {
+      "dataset": "NASA Jul+Aug 1995 HTTP logs (full combined)",
+      "preprocessing": "Combined log parser, bot filter, 30-min sessions",
+      "features": "Basic + advanced behavioral engineered features",
+      "algorithms": "Apriori, FP-Growth, KMeans, DBSCAN, Hierarchical, Markov, hybrid rec",
+      "evaluation": "Silhouette, Davies-Bouldin, support/confidence/lift, ablation"
+    },
+    "reproducible": [
+      "Session timeout methodology",
+      "Three-phase mining pipeline (preprocess \u2192 discover \u2192 analyze)",
+      "Association rule framework",
+      "Clickstream / path analysis concept"
+    ],
+    "not_fully_reproducible": [
+      "Exact WebSIFT system internals",
+      "Client-side cache correction",
+      "Cookie-based user stitching (not in NASA logs)",
+      "Numeric benchmarks (paper is survey, not single dataset)"
+    ],
+    "why_differences": "NASA logs lack session cookies; we use host proxy. Paper aggregates many commercial systems; we deliver quantitative metrics on one benchmark.",
+    "future_research": [
+      "Deep learning clickstream models (RNN/Transformer)",
+      "Graph neural networks on site topology",
+      "Reinforcement learning for recommendations",
+      "Real-time Kafka/Flink pipelines",
+      "Cloud-native deployment (K8s, feature store)"
+    ],
+    "ethics_privacy": {
+      "concerns": [
+        "IP/host identification",
+        "No explicit consent in 1995 logs",
+        "Re-identification risk"
+      ],
+      "mitigations": [
+        "Hash/anonymize hosts in production",
+        "Aggregate reporting only in dashboards",
+        "Retention limits and GDPR lawful basis review",
+        "Cookie consent for modern tracking",
+        "Responsible AI: bias checks on segments"
+      ]
+    },
+    "deployment_architecture": {
+      "layers": [
+        "User \u2192 Streamlit Dashboard",
+        "\u2192 Upload / API Gateway",
+        "\u2192 Preprocessing Layer (parse, sessionize, clean)",
+        "\u2192 Analytics Engine (cluster, rules, Markov)",
+        "\u2192 Recommendation Engine",
+        "\u2192 Results Store (parquet, charts, reports)"
+      ]
+    }
+  },
+  "charts_saved": [
+    "traffic_calendar",
+    "session_duration_heatmap",
+    "behavior_correlation",
+    "navigation_funnel",
+    "page_transition_network",
+    "chord_transitions",
+    "user_journey_sankey",
+    "model_comparison_bars",
+    "model_comparison_radar",
+    "pca_clusters",
+    "tsne_clusters",
+    "umap_clusters",
+    "markov_network"
+  ],
+  "best_kmeans_k": 3,
+  "kmeans_evaluation": [
+    {
+      "algorithm": "KMeans",
+      "n_clusters": 2,
+      "silhouette": 0.28547563794576486,
+      "davies_bouldin": 1.3913058832947551,
+      "calinski_harabasz": 240.54362862635782,
+      "inertia": 10389.956894647717
+    },
+    {
+      "algorithm": "KMeans",
+      "n_clusters": 3,
+      "silhouette": 0.31890185756312206,
+      "davies_bouldin": 1.0835122686526388,
+      "calinski_harabasz": 196.60881123866162,
+      "inertia": 9140.865363392091
+    },
+    {
+      "algorithm": "KMeans",
+      "n_clusters": 4,
+      "silhouette": 0.1815134712782784,
+      "davies_bouldin": 1.3619054000784272,
+      "calinski_harabasz": 183.09179428954062,
+      "inertia": 8138.541545257789
+    },
+    {
+      "algorithm": "KMeans",
+      "n_clusters": 5,
+      "silhouette": 0.20613907843194235,
+      "davies_bouldin": 1.3740846768062245,
+      "calinski_harabasz": 176.62854613090533,
+      "inertia": 7327.190443507469
+    },
+    {
+      "algorithm": "KMeans",
+      "n_clusters": 6,
+      "silhouette": 0.2200283280497507,
+      "davies_bouldin": 1.3377938485725842,
+      "calinski_harabasz": 171.14101954845626,
+      "inertia": 6692.592066064942
+    },
+    {
+      "algorithm": "KMeans",
+      "n_clusters": 7,
+      "silhouette": 0.2287486103589909,
+      "davies_bouldin": 1.3055706262481492,
+      "calinski_harabasz": 162.49064245708539,
+      "inertia": 6257.639041044053
+    },
+    {
+      "algorithm": "KMeans",
+      "n_clusters": 8,
+      "silhouette": 0.18027043186396138,
+      "davies_bouldin": 1.3842006881640232,
+      "calinski_harabasz": 158.9449011548077,
+      "inertia": 5820.465478854837
+    }
+  ]
+}

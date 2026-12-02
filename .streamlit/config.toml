@@ -1,0 +1,19 @@
+# NASA Deep Space Analytics — pure black void · logo blue & red
+
+[theme]
+base = "dark"
+primaryColor = "#FC3D21"
+backgroundColor = "#020617"
+secondaryBackgroundColor = "#050816"
+textColor = "#E2E8F0"
+font = "sans serif"
+
+[server]
+headless = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

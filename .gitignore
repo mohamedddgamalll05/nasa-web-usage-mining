@@ -1,0 +1,18 @@
+# data (download separately - see README)
+data/
+*.parquet
+*.joblib
+*.npy
+outputs/spark/
+outputs/models/
+report.pdf
+assets/nasa_logo.png
+assets/space_background.jpg
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.vscode/
+spark-warehouse/
+metastore_db/
+derby.log

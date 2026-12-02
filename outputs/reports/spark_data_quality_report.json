@@ -1,0 +1,19 @@
+{
+  "raw_lines": 3461613,
+  "parsed_lines": 3456704,
+  "null_bytes": 38545,
+  "invalid_status": 4909,
+  "distinct_hosts_raw": 137856,
+  "clean_rows": 3451353,
+  "distinct_hosts": 137769,
+  "sessions": 305681,
+  "avg_requests_per_session": 11.152073566888358,
+  "bounce_rate": 0.09791252972870411,
+  "malformed_rate": 0.0014181250185968386,
+  "null_bytes_rate": 0.01113498244893349,
+  "rows_removed_by_cleaning": 5351,
+  "writer": "pandas-fallback (Py4JJavaError)",
+  "runtime_sec": 124.9,
+  "spark_version": "3.5.5",
+  "sample_fraction": null
+}
